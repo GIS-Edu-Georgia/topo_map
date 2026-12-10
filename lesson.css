@@ -1,0 +1,25 @@
+/* the teaching panel on top of the Qgis2threejs viewer */
+body { font-family: system-ui, "Noto Sans Georgian", Arial, sans-serif; }
+#panel { position: absolute; top: 10px; left: 10px; width: 290px; max-height: calc(100% - 40px); overflow: auto; z-index: 1000;
+  background: rgba(255, 255, 255, 0.94); border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; color: #0f172a;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18); }
+#panel > summary { font-weight: 700; font-size: 15px; cursor: pointer; }
+#panel .sub { color: #475569; font-size: 12.5px; margin: 6px 0 10px; }
+#panel fieldset { border: 0; border-top: 1px solid #e2e8f0; margin: 0; padding: 8px 0; }
+#panel legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: 4px; }
+#panel fieldset label { display: block; clear: both; margin: 3px 0; cursor: pointer; }
+#panel .slider { display: block; border-top: 1px solid #e2e8f0; padding: 8px 0; }
+#panel input[type=range] { width: 100%; margin: 6px 0 0; }
+#legend { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 4px 0 6px; }
+#legend[hidden] { display: none; }
+#legend i { flex: 1; height: 10px; border-radius: 5px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid #e2e8f0; padding: 10px 0 8px; }
+.buttons button { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid #94a3b8; background: #fff; border-radius: 6px; cursor: pointer; }
+.buttons button:hover { border-color: #1d4ed8; }
+.buttons button[aria-pressed=true] { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.tasks summary { cursor: pointer; font-weight: 600; }
+.tasks ol { padding-left: 18px; margin: 6px 0 0; }
+.tasks li { margin-bottom: 5px; }
+#popup { z-index: 2000; left: auto; right: 10px; top: 10px; }
+#urlbox { width: 100%; margin-top: 6px; }
+@media (max-width: 600px) { #panel { width: calc(100% - 40px); max-height: 55%; } }
