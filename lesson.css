@@ -23,3 +23,22 @@ body { font-family: system-ui, "Noto Sans Georgian", Arial, sans-serif; }
 #popup { z-index: 2000; left: auto; right: 10px; top: 10px; }
 #urlbox { width: 100%; margin-top: 6px; }
 @media (max-width: 600px) { #panel { width: calc(100% - 40px); max-height: 55%; } }
+
+.switches { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.switches a { margin-left: auto; color: #1d4ed8; text-decoration: none; font-size: 13px; }
+.switches button { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid #94a3b8; background: #fff; color: inherit; border-radius: 6px; cursor: pointer; }
+#about p { margin: 4px 0; }
+
+/* dark background */
+:root[data-theme=dark] { color-scheme: dark; }
+[data-theme=dark] body { background: #0b1120; }
+[data-theme=dark] #view.sky { background: linear-gradient(to bottom, #020617 0%, #0f1b33 55%, #1e293b 100%); }
+[data-theme=dark] #panel { background: rgba(15, 23, 42, 0.94); border-color: #334155; color: #e2e8f0; }
+[data-theme=dark] #panel .sub { color: #94a3b8; }
+[data-theme=dark] #panel fieldset, [data-theme=dark] #panel .slider, [data-theme=dark] .buttons { border-color: #334155; }
+[data-theme=dark] .buttons button, [data-theme=dark] .switches button { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+[data-theme=dark] .buttons button[aria-pressed=true] { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+[data-theme=dark] .switches a, [data-theme=dark] #about a { color: #93c5fd; }
+[data-theme=dark] #popupbody { background: #0f172a; color: #e2e8f0; }
+[data-theme=dark] #qr_layername_table tr, [data-theme=dark] #qr_coords_table tr, [data-theme=dark] #qr_attrs_table tr:nth-child(odd) { background: #1e293b; }
+[data-theme=dark] .action-btn, [data-theme=dark] #urlbox { background: #1e293b; color: #e2e8f0; border-color: #475569; }

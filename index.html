@@ -20,41 +20,45 @@
 </div>
 
 <details id="panel" open>
-  <summary>რელიეფის 3D მოდელი</summary>
-  <p class="sub">რაჭა-ლეჩხუმი · ტოპოგრაფიული რუკა 1:25 000 (K-38-51-G-b)<br>
-  ტერიტორია ≈ 6 × 4.2 კმ · სიმაღლე 1499–2325 მ</p>
+  <summary data-t="title"></summary>
+  <div class="switches">
+    <button type="button" id="lang"></button>
+    <button type="button" id="theme">◐</button>
+    <a href="https://github.com/GIS-Edu-Georgia/topo_map" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+  <p class="sub" data-t="sub"></p>
 
   <fieldset>
-    <legend>ზედაპირი</legend>
-    <label><input type="radio" name="surface" value="map" checked> ტოპოგრაფიული რუკა</label>
-    <label><input type="radio" name="surface" value="height"> სიმაღლის ფერები</label>
-    <div id="legend" hidden><span>1499 მ</span><i></i><span>2325 მ</span></div>
-    <label><input type="checkbox" id="contours" checked> ჰორიზონტალები</label>
-    <label><input type="checkbox" id="wire"> ბადე (wireframe)</label>
+    <legend data-t="surface"></legend>
+    <label><input type="radio" name="surface" value="map" checked> <span data-t="topo"></span></label>
+    <label><input type="radio" name="surface" value="height"> <span data-t="heights"></span></label>
+    <div id="legend" hidden><span data-t="low"></span><i></i><span data-t="high"></span></div>
+    <label><input type="checkbox" id="contours" checked> <span data-t="contours"></span></label>
+    <label><input type="checkbox" id="wire"> <span data-t="wire"></span></label>
   </fieldset>
 
-  <label class="slider">ვერტიკალური გაზვიადება: <b id="exagValue">×1</b>
+  <label class="slider"><span data-t="exag"></span> <b id="exagValue">×1</b>
     <input type="range" id="exag" min="1" max="4" step="0.25" value="1">
   </label>
 
-  <label class="slider"><span><input type="checkbox" id="planeOn"> წყლის დონე: <b id="levelValue">1700 მ</b></span>
+  <label class="slider"><span><input type="checkbox" id="planeOn"> <span data-t="water"></span> <b id="levelValue"></b></span>
     <input type="range" id="level" min="1500" max="2320" step="10" value="1700">
   </label>
 
   <div class="buttons">
-    <button type="button" id="topView">ზემოდან</button>
-    <button type="button" id="homeView">საწყისი ხედი</button>
-    <button type="button" id="spin" aria-pressed="false">ტრიალი</button>
-    <button type="button" id="help">დახმარება</button>
+    <button type="button" id="topView" data-t="top"></button>
+    <button type="button" id="homeView" data-t="home"></button>
+    <button type="button" id="spin" aria-pressed="false" data-t="spin"></button>
+    <button type="button" id="help" data-t="help"></button>
   </div>
 
   <details class="tasks">
-    <summary>დავალებები სტუდენტს</summary>
+    <summary data-t="tasks"></summary>
     <ol>
-      <li>დააწკაპუნე ყველაზე მაღალ წერტილზე. რა სიმაღლეა?</li>
-      <li>გაზარდე გაზვიადება ×3-მდე. რა ჩანს უკეთ და რა მახინჯდება?</li>
-      <li>ჩართე „წყლის დონე“ და ასწიე ნელა. რომელი ხეობა დაიფარება პირველი?</li>
-      <li>შეადარე ხშირი და მეჩხერი ჰორიზონტალები: სად არის ფერდობი ციცაბო?</li>
+      <li data-t="task1"></li>
+      <li data-t="task2"></li>
+      <li data-t="task3"></li>
+      <li data-t="task4"></li>
     </ol>
   </details>
 </details>
@@ -67,38 +71,38 @@
 
     <div id="queryresult">
       <table id="qr_layername_table">
-        <caption>ფენა</caption>
+        <caption data-t="layer"></caption>
         <tr><td id="qr_layername"></td></tr>
       </table>
       <table id="qr_coords_table">
-        <caption>წერტილი</caption>
+        <caption data-t="point"></caption>
         <tr><td id="qr_coords"></td></tr>
       </table>
-      <div class="action-btn action-zoom" onclick="app.cameraAction.zoomIn(); app.closePopup();">მიახლოება</div>
-      <div class="action-btn action-move" onclick="app.cameraAction.move(); app.closePopup();">გადასვლა</div>
-      <div class="action-btn action-orbit" onclick="app.cameraAction.orbit(); app.closePopup();">ირგვლივ ტრიალი</div>
-      <table id="qr_attrs_table"><caption>ატრიბუტები</caption></table>
+      <div class="action-btn action-zoom" onclick="app.cameraAction.zoomIn(); app.closePopup();" data-t="zoom"></div>
+      <div class="action-btn action-move" onclick="app.cameraAction.move(); app.closePopup();" data-t="move"></div>
+      <div class="action-btn action-orbit" onclick="app.cameraAction.orbit(); app.closePopup();" data-t="orbit"></div>
+      <table id="qr_attrs_table"><caption data-t="attrs"></caption></table>
     </div>
 
     <div id="pageinfo">
-      <h1>მართვა</h1>
+      <h1 data-t="controls"></h1>
       <table id="usage">
-        <tr><td>მარცხენა ღილაკი + გადაადგილება (თითი)</td><td>ტრიალი</td></tr>
-        <tr><td>გორგოლაჭი (ორი თითი)</td><td>მასშტაბი</td></tr>
-        <tr><td>მარჯვენა ღილაკი + გადაადგილება</td><td>გადაწევა</td></tr>
-        <tr><td>დაწკაპუნება რელიეფზე</td><td>კოორდინატები და სიმაღლე</td></tr>
-        <tr><td>ისრები</td><td>გადაწევა</td></tr>
-        <tr><td>Shift + ისრები</td><td>ტრიალი</td></tr>
-        <tr><td>Shift + S</td><td>სურათად შენახვა</td></tr>
+        <tr><td data-t="in1"></td><td data-t="do1"></td></tr>
+        <tr><td data-t="in2"></td><td data-t="do2"></td></tr>
+        <tr><td data-t="in3"></td><td data-t="do3"></td></tr>
+        <tr><td data-t="in4"></td><td data-t="do4"></td></tr>
+        <tr><td data-t="in5"></td><td data-t="do5"></td></tr>
+        <tr><td data-t="in6"></td><td data-t="do6"></td></tr>
+        <tr><td data-t="in7"></td><td data-t="do7"></td></tr>
       </table>
-      <h1>როგორ გაკეთდა</h1>
+      <h1 data-t="how"></h1>
       <div id="about">
-        ტოპოგრაფიული რუკის ჰორიზონტალებიდან <a href="https://qgis.org/" target="_blank" rel="noopener">QGIS</a>-ში
-        აიგო სიმაღლის მოდელი (DEM) და ექსპორტირდა
-        <a href="https://github.com/minorua/Qgis2threejs" target="_blank" rel="noopener">Qgis2threejs</a> პლაგინით
-        (<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>).
-        კოორდინატები: UTM ზონა 38N, მეტრებში.
-        <div><input id="urlbox" type="text" aria-label="ამ ხედის ბმული" readonly></div>
+        <p data-t="made"></p>
+        <p><a href="https://qgis.org/" target="_blank" rel="noopener">QGIS</a> ·
+        <a href="https://github.com/minorua/Qgis2threejs" target="_blank" rel="noopener">Qgis2threejs</a> ·
+        <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> ·
+        <a href="https://github.com/GIS-Edu-Georgia/topo_map" target="_blank" rel="noopener">GitHub</a></p>
+        <div><input id="urlbox" type="text" readonly></div>
       </div>
     </div>
   </div>
